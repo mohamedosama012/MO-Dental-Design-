@@ -13,6 +13,7 @@ export function HeroSection() {
         <FadeIn delay={0} className="hero-photo-wrap">
           <div className="hero-photo-frame" style={styles.photoFrame}>
             <img
+              className="hero-photo-img"
               src="/images/profile.webp"
               alt="Dr. Mohamed Osama, digital dental designer"
               width={518}
@@ -25,7 +26,7 @@ export function HeroSection() {
         </FadeIn>
 
         <div className="hero-content" style={styles.content}>
-          <FadeIn delay={200}>
+          <FadeIn delay={200} className="hero-brand-block">
             <div style={styles.brandBlock}>
               <span style={styles.moMark}>MO</span>
               <div style={styles.goldLine} />

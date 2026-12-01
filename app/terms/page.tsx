@@ -42,6 +42,14 @@ export default function TermsPage() {
           Revisions are free of charge until the design meets your approval.
         </p>
       </div>
+
+      <div style={styles.section}>
+        <h2 style={styles.heading}>Showing work</h2>
+        <p style={styles.body}>
+          I only show a case publicly (on this site or social media) with your permission, and
+          always without patient names or identifying details.
+        </p>
+      </div>
     </div>
   );
 }

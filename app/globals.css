@@ -675,16 +675,32 @@ main {
   .hero-content {
     align-items: center !important;
     text-align: center !important;
+    order: 1;
+  }
+
+  .hero-brand-block {
+    display: none !important;
   }
 
   .hero-photo-wrap {
     width: 100%;
     display: flex;
     justify-content: center;
+    order: 2;
   }
 
   .hero-photo-frame {
-    width: min(340px, 80vw) !important;
+    width: 100% !important;
+    height: 60vh !important;
+    max-height: 60vh !important;
+    overflow: hidden;
+  }
+
+  .hero-photo-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center 20% !important;
   }
 }
 

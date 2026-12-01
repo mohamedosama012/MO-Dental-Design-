@@ -1,7 +1,7 @@
 // Single source of truth for site URLs, contact details, and social links.
 // Swap SITE_URL via NEXT_PUBLIC_SITE_URL env var when moving to a custom domain.
 
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://modentaldesign.vercel.app").replace(/\/$/, "");
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://modentaldesigner.vercel.app").replace(/\/$/, "");
 
 const WHATSAPP_NUMBER = "201123427740";
 const WHATSAPP_QR_FALLBACK = "https://wa.me/qr/XUCW7NNQXMQ7A1";

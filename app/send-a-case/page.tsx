@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FadeIn } from "../components/FadeIn";
 import { Testimonials } from "../components/sections/Testimonials";
 import { ContactForm } from "../components/ContactForm";
@@ -178,8 +179,9 @@ export default function SendACasePage() {
               <div style={styles.hairline} />
               <FadeIn delay={500}>
                 <h2 style={styles.subheading}>Payment &amp; Revisions</h2>
-                <p style={styles.note}>Payment methods: [TODO]</p>
-                <p style={styles.note}>Revision policy: [TODO]</p>
+                <p style={styles.note}>Payment: bank transfer, PayPal or Payoneer.</p>
+                <p style={styles.note}>Revisions: free of charge until the design meets your approval.</p>
+                <Link href="/terms" style={styles.termsLink}>Full terms &rarr;</Link>
               </FadeIn>
             </>
           )}
@@ -330,6 +332,16 @@ const styles: Record<string, React.CSSProperties> = {
     color: "var(--mo-text-muted)",
     lineHeight: 1.6,
     marginTop: 16,
+  },
+  termsLink: {
+    display: "inline-block",
+    marginTop: 16,
+    fontFamily: "var(--font-body)",
+    fontSize: 14,
+    color: "var(--mo-gold)",
+    textDecoration: "none",
+    borderBottom: "1px solid var(--mo-gold)",
+    paddingBottom: 2,
   },
   faqList: {
     display: "flex",

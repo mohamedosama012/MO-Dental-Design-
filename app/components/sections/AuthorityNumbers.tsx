@@ -19,7 +19,6 @@ export function AuthorityNumbers() {
                 <Stat value="100+" label="All-on-X" />
                 <Stat value="24h" label="Turnaround" />
               </div>
-              <p style={styles.asOf}>As of 2026</p>
             </>
           ) : (
             <div style={styles.minimal}>

@@ -165,8 +165,8 @@ export default function SendACasePage() {
               exports open formats.
             </p>
             <p style={styles.note}>
-              Large files: send a WeTransfer, Google Drive, or Dropbox link on WhatsApp, by
-              email, or in the form below.
+              Large files: send a WeTransfer, Google Drive, or Dropbox link on WhatsApp or by
+              email.
             </p>
             <p style={styles.note}>
               Confidentiality: your files and patient data are used only for your case and

@@ -53,7 +53,6 @@ export function Footer() {
             <Link href="/cases" style={styles.link}>Cases</Link>
             <Link href="/digital-dentures" style={styles.link}>Digital Dentures</Link>
             <Link href="/send-a-case" style={styles.link}>Send a Case</Link>
-            <Link href="/privacy" style={styles.link}>Privacy</Link>
             {FLAGS.SHOW_TERMS && (
               <Link href="/terms" style={styles.link}>Terms</Link>
             )}

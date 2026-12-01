@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/digital-dentures`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/send-a-case`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE.url}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     ...(FLAGS.SHOW_TERMS ? [{ url: `${SITE.url}/terms`, changeFrequency: "yearly" as const, priority: 0.3 }] : []),
     ...(FLAGS.SHOW_SPANISH
       ? [

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { FadeIn } from "../FadeIn";
+import { SITE } from "../../../config/site";
+import { track } from "../../lib/track";
 
 export function HeroSection() {
   return (
@@ -11,9 +13,13 @@ export function HeroSection() {
         <FadeIn delay={0} className="hero-photo-wrap">
           <div className="hero-photo-frame" style={styles.photoFrame}>
             <img
-              src="/images/profile.jpg"
-              alt="Dr. Mohamed Osama"
+              src="/images/profile.webp"
+              alt="Dr. Mohamed Osama, digital dental designer"
+              width={518}
+              height={960}
               style={styles.photo}
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
         </FadeIn>
@@ -42,15 +48,19 @@ export function HeroSection() {
             <p style={styles.subline}>
               CAD/CAM design built on clinical reasoning — not just software output.
             </p>
+            <span style={styles.credentialLine}>
+              BDS, CAIRO UNIVERSITY &middot; LICENSED DENTIST, EGYPT &middot; EXOCAD DESIGNER SINCE 2021
+            </span>
           </FadeIn>
 
           <FadeIn delay={800}>
             <div style={styles.ctaRow}>
               <a
-                href="https://wa.me/qr/XUCW7NNQXMQ7A1"
+                href={SITE.whatsapp.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
+                onClick={() => track("whatsapp_click", { source: "hero_cta" })}
               >
                 Send your case &rarr;
               </a>
@@ -174,6 +184,15 @@ const styles: Record<string, React.CSSProperties> = {
     color: "var(--mo-text-muted)",
     maxWidth: 480,
     lineHeight: 1.6,
+  },
+  credentialLine: {
+    display: "block",
+    marginTop: 14,
+    fontFamily: "var(--font-body)",
+    fontSize: 11,
+    letterSpacing: "0.18em",
+    textTransform: "uppercase" as const,
+    color: "var(--mo-ash)",
   },
   ctaRow: {
     display: "flex",

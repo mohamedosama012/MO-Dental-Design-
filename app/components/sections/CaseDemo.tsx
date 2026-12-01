@@ -20,7 +20,7 @@ export function CaseDemo() {
 
         <FadeIn delay={200}>
           <BeforeAfterSlider
-            image="/images/cases/full-denture-occlusal-midline-correction/01-clinical-photo-midline-canine.jpg"
+            image="/images/cases/full-denture-occlusal-midline-correction/01-clinical-photo-midline-canine.webp"
             beforeAlt="Before — incorrect midline and canine position"
             afterAlt="After — corrected midline and canine position, verified at try-in"
           />

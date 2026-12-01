@@ -312,10 +312,6 @@ a:focus-visible {
 
 /* ---- Link hovers ---- */
 
-.nav-links a:hover {
-  color: var(--mo-ivory) !important;
-}
-
 footer a:hover {
   color: var(--mo-ivory);
 }
@@ -488,41 +484,120 @@ main {
   gap: 24px;
 }
 
-/* ---- Mobile nav ---- */
+/* ---- Site header / nav ---- */
 
-.mobile-menu-btn {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  padding: 8px;
-  background: none;
-  border: none;
-  cursor: pointer;
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--mo-black);
+  border-bottom: 1px solid rgba(201,169,97,0.22);
 }
 
-.mobile-menu-line {
-  display: block;
-  width: 22px;
-  height: 1px;
-  background: var(--mo-ivory);
-  transition: all 0.25s var(--ease);
-}
-
-.nav-links {
+.header-row {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 72px;
+}
+
+.header-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.header-mo {
+  font-family: var(--font-wordmark);
+  font-weight: 600;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  color: var(--mo-ivory);
+  line-height: 1;
+}
+
+.header-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--mo-gold);
+  opacity: 0.8;
+}
+
+.header-subline {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--mo-ash);
+}
+
+.nav-desktop,
+.nav-mobile {
+  display: flex;
+  align-items: center;
   gap: 32px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.nav-links a {
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-body);
   font-weight: 500;
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: color 0.25s var(--ease);
+  color: var(--mo-ash);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--mo-ivory);
+}
+
+.nav-link.active {
+  color: var(--mo-ivory);
+  border-bottom-color: var(--mo-gold);
+}
+
+.header-mobile-row {
+  display: none;
+}
+
+.nav-mobile {
+  gap: 24px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 10px clamp(24px, 5vw, 64px) 12px;
+}
+
+.nav-mobile::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-mobile li {
+  flex-shrink: 0;
+}
+
+.nav-link-cta {
+  padding: 0 16px;
+  border: 1px solid var(--mo-gold);
+  border-bottom: 1px solid var(--mo-gold) !important;
+  color: var(--mo-ivory) !important;
 }
 
 /* ---- Responsive ---- */
@@ -552,6 +627,26 @@ main {
     flex-direction: column;
     gap: 4px;
   }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  .header-mobile-row {
+    display: block;
+  }
+
+  .header-row {
+    height: 64px;
+    justify-content: center;
+  }
+
+  /* Mobile header is taller (two rows) than the 72px every page already
+     reserves for the fixed header — add the difference here so headings
+     never start underneath it. */
+  main {
+    padding-top: 60px;
+  }
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
@@ -565,29 +660,6 @@ main {
 }
 
 @media (max-width: 900px) {
-  .mobile-menu-btn {
-    display: flex;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 72px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    background: rgba(10,10,10,0.97);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 32px clamp(24px, 5vw, 64px);
-    gap: 20px;
-    border-bottom: 1px solid var(--mo-hairline-soft);
-    display: none;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
   .authority-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -643,5 +715,22 @@ main {
 
   .footer-links {
     justify-content: flex-start;
+  }
+}
+
+.field-input {
+  transition: border-color 0.2s var(--ease);
+}
+
+.field-input:focus {
+  border-bottom-color: var(--mo-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

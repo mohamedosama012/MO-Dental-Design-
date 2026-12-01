@@ -12,3 +12,15 @@ next-env.d.ts
 # misc
 .DS_Store
 *.log
+
+# env
+.env
+.env.local
+.env*.local
+
+# QA
+/qa-screenshots
+
+# raw/staging assets (not used by the app directly)
+/DSC_1730.jpg
+/mo-brand-assets

@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "cases": "Casos",
+    "sendCase": "Enviar un Caso",
+    "languageSwitch": "EN"
+  },
+  "hero": {
+    "headline": "El dentista que diseña.",
+    "subline": "Diseño CAD/CAM basado en razonamiento clínico — no solo en el resultado del software.",
+    "credentialLine": "BDS, UNIVERSIDAD DE EL CAIRO · DENTISTA CON LICENCIA, EGIPTO · DISEÑADOR EXOCAD DESDE 2021",
+    "ctaPrimary": "Enviar su caso →",
+    "ctaSecondary": "Ver casos"
+  },
+  "whatsapp": {
+    "prefilledMessage": "Hola Dr. Mohamed, me gustaría enviar un caso."
+  },
+  "cases": {
+    "eyebrow": "Casos Destacados",
+    "viewAll": "Ver todos los casos →"
+  },
+  "sendACase": {
+    "eyebrow": "Iniciar un Caso",
+    "heading": "Enviar un Caso",
+    "turnaroundLabel": "Tiempo de Entrega",
+    "turnaroundValue": "24 horas — dentaduras en dos etapas (prueba, luego final)",
+    "deliveryLabel": "Entrega",
+    "deliveryValue": "Archivo HTML interactivo para su revisión antes del fresado",
+    "pricingLabel": "Precio",
+    "pricingValue": "Escríbame para la tarifa actual — sin lista de precios publicada",
+    "ctaWhatsapp": "Escríbeme por WhatsApp →",
+    "ctaEmail": "o escriba a",
+    "promo": "Primer caso con 50% de descuento — para nuevas colaboraciones."
+  },
+  "footer": {
+    "motto": "Diseño con consecuencia."
+  }
+}

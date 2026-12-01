@@ -8,25 +8,25 @@ const featured = [
     slug: "smile-design-case",
     title: "Anterior Smile Redesign",
     type: "Smile Design",
-    image: "/images/cases/smile/smile_1_5.jpg",
+    image: "/images/cases/smile/smile_1_5.webp",
   },
   {
     slug: "immediate-denture",
     title: "Immediate Denture",
     type: "Digital Denture",
-    image: "/images/cases/immediate/immediate_1.jpg",
+    image: "/images/cases/immediate/immediate_1.webp",
   },
   {
     slug: "full-arch-case",
     title: "Full-Arch Implant Restoration",
     type: "Full-Arch",
-    image: "/images/cases/implant/allon6_3.jpg",
+    image: "/images/cases/implant/allon6_3.webp",
   },
   {
     slug: "bite-splint",
     title: "Bite Splint (Night Guard)",
     type: "Bite Splint",
-    image: "/images/cases/splint/splint_2.png",
+    image: "/images/cases/splint/splint_2.webp",
   },
 ];
 

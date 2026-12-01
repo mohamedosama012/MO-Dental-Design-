@@ -1,20 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FadeIn } from "../components/FadeIn";
+import { FLAGS } from "../../config/flags";
+
+// TODO(Dr. Mohamed): confirm exact exocad modules used. Hidden until FLAGS.SHOW_DENTURE_MODULES is on.
+const DENTURE_MODULES = "exocad DentalCAD — Full Denture module, PartialCAD, implant libraries";
 
 export const metadata: Metadata = {
   title: "Digital Denture Design | MO Dental Design",
   description:
-    "Full, immediate, copy, and flexible partial digital denture design. Clinical reasoning-driven CAD/CAM by Dr. Mohamed Osama.",
+    "Full, immediate, copy, and flexible partial digital denture design in exocad. 24-hour turnaround, try-in review before final files, for labs and clinics worldwide.",
+  alternates: {
+    canonical: "/digital-dentures",
+  },
+  openGraph: {
+    title: "Digital Denture Design | MO Dental Design",
+    description:
+      "Full, immediate, copy, and flexible partial digital denture design in exocad, with a try-in stage before final delivery.",
+    url: "/digital-dentures",
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "MO Dental Design — digital denture design" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Denture Design | MO Dental Design",
+    description:
+      "Full, immediate, copy, and flexible partial digital denture design in exocad, with a try-in stage before final delivery.",
+    images: ["/brand/og-image.png"],
+  },
 };
 
 const services = [
-  "Full Denture",
-  "Immediate Denture",
-  "Copy Denture",
-  "Flexible Partial Denture",
-  "Digital Baseplate / Try-in Blocks",
-  "Custom Trays",
+  { name: "Full Denture", detail: "Complete upper and/or lower denture design, delivered in two stages — a try-in for your review, then final split files." },
+  { name: "Immediate Denture", detail: "Designed to be ready for placement at the time of extraction." },
+  { name: "Copy Denture", detail: "A new denture designed to reproduce the proven tooth position and contours of an existing one." },
+  { name: "Flexible Partial Denture", detail: "Partial framework design for flexible material, built around the remaining dentition." },
+  { name: "Digital Baseplate", detail: "Baseplate and bite rim design for jaw relation records before setup." },
+  { name: "Custom Trays", detail: "Custom impression tray design with borders set to the arch being recorded." },
 ];
 
 export default function DigitalDenturesPage() {
@@ -50,12 +71,24 @@ export default function DigitalDenturesPage() {
               <h2 style={styles.subheading}>Services</h2>
               <div style={styles.servicesList}>
                 {services.map((s) => (
-                  <div key={s} style={styles.serviceItem}>
+                  <div key={s.name} style={styles.serviceItem}>
                     <span style={styles.arrow}>&rarr;</span>
-                    <span style={styles.serviceName}>{s}</span>
+                    <div>
+                      <span style={styles.serviceName}>{s.name}</span>
+                      <p style={styles.serviceDetail}>{s.detail}</p>
+                    </div>
                   </div>
                 ))}
               </div>
+
+              {FLAGS.SHOW_DENTURE_MODULES && (
+                <p style={styles.softwareLine}>Software: {DENTURE_MODULES}.</p>
+              )}
+
+              <p style={styles.scansLine}>
+                Supported scans: STL, PLY, OBJ from 3Shape TRIOS, Medit, iTero, Primescan and
+                other scanners that export open formats.
+              </p>
             </div>
           </FadeIn>
 
@@ -195,6 +228,27 @@ const styles: Record<string, React.CSSProperties> = {
     fontFamily: "var(--font-body)",
     fontSize: 16,
     color: "var(--mo-ivory)",
+    display: "block",
+  },
+  serviceDetail: {
+    fontFamily: "var(--font-body)",
+    fontSize: 14,
+    color: "var(--mo-text-muted)",
+    marginTop: 4,
+    lineHeight: 1.5,
+  },
+  softwareLine: {
+    fontFamily: "var(--font-body)",
+    fontSize: 14,
+    color: "var(--mo-text-muted)",
+    marginTop: 28,
+  },
+  scansLine: {
+    fontFamily: "var(--font-body)",
+    fontSize: 14,
+    color: "var(--mo-text-muted)",
+    marginTop: 12,
+    lineHeight: 1.6,
   },
   philosophyBlock: {
     maxWidth: 640,

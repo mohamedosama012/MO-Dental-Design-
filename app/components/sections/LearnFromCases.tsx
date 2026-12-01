@@ -6,37 +6,37 @@ import { FadeIn } from "../FadeIn";
 const cases = [
   {
     slug: "posterior-palatal-seal",
-    image: "/images/cases/posterior-palatal-seal/02-post-dam-seal-depths.jpg",
+    image: "/images/cases/posterior-palatal-seal/02-post-dam-seal-depths.webp",
     title: "The Posterior Palatal Seal",
     teach: "The 2mm detail that decides whether a full upper retains",
   },
   {
     slug: "single-unit-restoration",
-    image: "/images/cases/single-unit-restoration/03-embrasure-occlusal-gingival.jpg",
+    image: "/images/cases/single-unit-restoration/03-embrasure-occlusal-gingival.webp",
     title: "Single Unit Restoration",
     teach: "What one crown teaches about contact and occlusion",
   },
   {
     slug: "three-unit-posterior-bridge",
-    image: "/images/cases/three-unit-posterior-bridge/02-embrasure-buccal-lingual.jpg",
+    image: "/images/cases/three-unit-posterior-bridge/02-embrasure-buccal-lingual.webp",
     title: "3-Unit Posterior Bridge",
     teach: "Why a bridge is a system — embrasures, contacts, and curves",
   },
   {
     slug: "maxillary-limiting-structures",
-    image: "/images/cases/maxillary-limiting-structures/06-posterior-palatal-seal.jpg",
+    image: "/images/cases/maxillary-limiting-structures/06-posterior-palatal-seal.webp",
     title: "The Six Limiting Structures — Maxillary Arch",
     teach: "Six anatomical borders — one boundary a denture has to respect",
   },
   {
     slug: "mandibular-limiting-structures",
-    image: "/images/cases/mandibular-limiting-structures/01-retromolar-pad.jpg",
+    image: "/images/cases/mandibular-limiting-structures/01-retromolar-pad.webp",
     title: "The Six Limiting Structures — Mandibular Arch",
     teach: "No palate to hold it down — so the borders have to",
   },
   {
     slug: "optical-illusions-anterior-design",
-    image: "/images/cases/optical-illusions-anterior-design/01-intro-same-width-same-length.jpg",
+    image: "/images/cases/optical-illusions-anterior-design/01-intro-same-width-same-length.webp",
     title: "Optical Illusions in Anterior Design",
     teach: "Why two identical teeth can look completely different",
   },

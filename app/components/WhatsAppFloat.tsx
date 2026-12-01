@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { track } from "../lib/track";
+import { SITE } from "../../config/site";
 
 export function WhatsAppFloat() {
   const [visible, setVisible] = useState(false);
@@ -15,11 +17,12 @@ export function WhatsAppFloat() {
 
   return (
     <a
-      href="https://wa.me/qr/XUCW7NNQXMQ7A1"
+      href={SITE.whatsapp.url}
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float"
       aria-label="Send a case via WhatsApp"
+      onClick={() => track("whatsapp_click", { source: "float_button" })}
       style={{
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? "auto" : "none",

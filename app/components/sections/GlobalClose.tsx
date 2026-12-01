@@ -1,6 +1,8 @@
 "use client";
 
 import { FadeIn } from "../FadeIn";
+import { SITE } from "../../../config/site";
+import { track } from "../../lib/track";
 
 export function GlobalClose() {
   return (
@@ -17,10 +19,11 @@ export function GlobalClose() {
 
         <FadeIn delay={200}>
           <a
-            href="https://wa.me/qr/XUCW7NNQXMQ7A1"
+            href={SITE.whatsapp.url}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-primary"
+            onClick={() => track("whatsapp_click", { source: "global_close_cta" })}
           >
             Send your case &rarr;
           </a>

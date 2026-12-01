@@ -10,9 +10,14 @@ export default function NotFound() {
         <p style={styles.body}>
           The page you are looking for does not exist or has been moved.
         </p>
-        <Link href="/" className="btn-primary">
-          Back to home &rarr;
-        </Link>
+        <div style={styles.links}>
+          <Link href="/cases" className="btn-primary">
+            View cases &rarr;
+          </Link>
+          <Link href="/send-a-case" style={styles.secondaryLink}>
+            Send a case &rarr;
+          </Link>
+        </div>
       </div>
     </div>
   );
@@ -60,5 +65,18 @@ const styles: Record<string, React.CSSProperties> = {
     maxWidth: 400,
     lineHeight: 1.6,
     marginBottom: 8,
+  },
+  links: {
+    display: "flex",
+    alignItems: "center",
+    gap: 24,
+    flexWrap: "wrap",
+    justifyContent: "center",
+  },
+  secondaryLink: {
+    fontFamily: "var(--font-body)",
+    fontSize: 15,
+    color: "var(--mo-gold)",
+    textDecoration: "none",
   },
 };

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { SITE } from "../../config/site";
+import { FLAGS } from "../../config/flags";
 
 const icons = {
   whatsapp: (
@@ -38,6 +40,9 @@ export function Footer() {
       <div className="container footer-inner" style={styles.inner}>
         <div>
           <Link href="/" style={styles.moMark} aria-label="MO Dental Design Home">MO</Link>
+          <span style={styles.credentialLine}>
+            BDS, CAIRO UNIVERSITY &middot; LICENSED DENTIST, EGYPT &middot; EXOCAD DESIGNER SINCE 2021
+          </span>
         </div>
 
         <div className="footer-center" style={styles.center}>
@@ -48,25 +53,29 @@ export function Footer() {
             <Link href="/cases" style={styles.link}>Cases</Link>
             <Link href="/digital-dentures" style={styles.link}>Digital Dentures</Link>
             <Link href="/send-a-case" style={styles.link}>Send a Case</Link>
+            <Link href="/privacy" style={styles.link}>Privacy</Link>
+            {FLAGS.SHOW_TERMS && (
+              <Link href="/terms" style={styles.link}>Terms</Link>
+            )}
           </nav>
           <div className="footer-links" style={styles.links}>
-            <a href="https://wa.me/qr/XUCW7NNQXMQ7A1" target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
+            <a href={SITE.whatsapp.url} target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
               {icons.whatsapp}
               WhatsApp
             </a>
-            <a href="mailto:mohamedosama0151@gmail.com" style={styles.iconLink}>
+            <a href={`mailto:${SITE.email}`} style={styles.iconLink}>
               {icons.email}
               Email
             </a>
-            <a href="https://www.instagram.com/dr_mohamed.osama?igsh=MXZ4bnN0c2J4dXd1Zg==" target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
+            <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
               {icons.instagram}
               Instagram
             </a>
-            <a href="https://www.linkedin.com/in/dr-mohamed-osama-45534b257" target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
+            <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
               {icons.linkedin}
               LinkedIn
             </a>
-            <a href="https://www.facebook.com/profile.php?id=61586736360825" target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
+            <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" style={styles.iconLink}>
               {icons.facebook}
               Facebook
             </a>
@@ -76,6 +85,9 @@ export function Footer() {
         <div className="footer-right" style={styles.right}>
           <span style={styles.copy}>&copy; 2026 MO Dental Design</span>
           <span style={styles.motto}>Design with consequence.</span>
+          {FLAGS.SHOW_CONSENT_LINE && (
+            <span style={styles.consent}>Patient photos shared with consent.</span>
+          )}
         </div>
       </div>
     </footer>
@@ -107,6 +119,16 @@ const styles: Record<string, React.CSSProperties> = {
     color: "var(--mo-ivory)",
     lineHeight: 1,
     textDecoration: "none",
+    display: "block",
+  },
+  credentialLine: {
+    display: "block",
+    marginTop: 10,
+    fontFamily: "var(--font-body)",
+    fontSize: 10,
+    letterSpacing: "0.14em",
+    textTransform: "uppercase" as const,
+    color: "var(--mo-ash)",
   },
   center: {
     display: "flex",
@@ -164,5 +186,11 @@ const styles: Record<string, React.CSSProperties> = {
     fontStyle: "italic",
     fontSize: 13,
     color: "var(--mo-gold)",
+  },
+  consent: {
+    fontFamily: "var(--font-body)",
+    fontSize: 11,
+    color: "var(--mo-text-muted)",
+    marginTop: 4,
   },
 };

@@ -134,7 +134,8 @@ const styles: Record<string, React.CSSProperties> = {
     letterSpacing: "0.14em",
     textTransform: "uppercase" as const,
     color: "var(--mo-ivory)",
-    background: "rgba(10,10,10,0.72)",
+    background: "rgba(20,20,20,0.72)",
+    border: "1px solid var(--mo-gold)",
     padding: "6px 12px",
   },
   afterLabel: {
@@ -146,7 +147,8 @@ const styles: Record<string, React.CSSProperties> = {
     letterSpacing: "0.14em",
     textTransform: "uppercase" as const,
     color: "var(--mo-ivory)",
-    background: "rgba(10,10,10,0.72)",
+    background: "rgba(20,20,20,0.72)",
+    border: "1px solid var(--mo-gold)",
     padding: "6px 12px",
   },
   divider: {

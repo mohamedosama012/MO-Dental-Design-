@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const featured = [
   { slug: "smile-design-case", title: "Rediseño de Sonrisa Anterior", image: "/images/cases/smile/smile_1_5.webp" },
   { slug: "immediate-denture", title: "Dentadura Inmediata", image: "/images/cases/immediate/immediate_1.webp" },
-  { slug: "full-arch-case", title: "Restauración de Arco Completo sobre Implantes", image: "/images/cases/implant/allon6_3.webp" },
+  { slug: "full-arch-case-2", title: "Restauración de Arco Completo sobre Implantes", image: "/images/cases/implant/fullarch_c2_1.webp" },
 ];
 
 export default function SpanishHomePage() {

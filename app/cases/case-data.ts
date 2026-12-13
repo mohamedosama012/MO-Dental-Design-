@@ -5,6 +5,7 @@ export interface CaseInfo {
   images: { src: string; alt: string }[];
   nextSlug?: string;
   nextTitle?: string;
+  hidden?: boolean;
   narrative?: {
     clinicalProblem?: string;
     diagnosticReasoning?: string;
@@ -218,10 +219,11 @@ export const caseData: Record<string, CaseInfo> = {
       { src: "/images/cases/smile/smile_2_4.webp", alt: "Smile design 2 — overlay" },
       { src: "/images/cases/smile/smile_2_5.webp", alt: "Smile design 2 — final" },
     ],
-    nextSlug: "full-arch-case",
-    nextTitle: "Full-Arch Implant Restoration",
+    nextSlug: "full-arch-case-2",
+    nextTitle: "Full-Arch Implant Restoration — Case 2",
   },
   "full-arch-case": {
+    hidden: true,
     type: "Full-Arch",
     title: "Full-Arch Implant Restoration",
     heroImage: "/images/cases/implant/allon6_1.webp",
@@ -237,12 +239,50 @@ export const caseData: Record<string, CaseInfo> = {
   "full-arch-lower": {
     type: "Full-Arch",
     title: "Full-Arch Lower — Implant-Supported",
-    heroImage: "/images/cases/implant/allonx_lower_1.webp",
+    heroImage: "/images/cases/implant/allonx_lower_3.webp",
     images: [
+      { src: "/images/cases/implant/allonx_lower_3.webp", alt: "Lower arch — setup" },
       { src: "/images/cases/implant/allonx_lower_1.webp", alt: "Lower arch — scan" },
       { src: "/images/cases/implant/allonx_lower_2.webp", alt: "Lower arch — design" },
-      { src: "/images/cases/implant/allonx_lower_3.webp", alt: "Lower arch — setup" },
-      { src: "/images/cases/implant/allonx_lower_4.webp", alt: "Lower arch — final" },
+    ],
+    nextSlug: "full-arch-case-2",
+    nextTitle: "Full-Arch Implant Restoration — Case 2",
+  },
+  "full-arch-case-2": {
+    type: "Full-Arch",
+    title: "Full-Arch Implant Restoration — Case 2",
+    heroImage: "/images/cases/implant/fullarch_c2_1.webp",
+    images: [
+      { src: "/images/cases/implant/fullarch_c2_1.webp", alt: "Full-arch implant case 2 — view 1" },
+      { src: "/images/cases/implant/fullarch_c2_2.webp", alt: "Full-arch implant case 2 — view 2" },
+      { src: "/images/cases/implant/fullarch_c2_3.webp", alt: "Full-arch implant case 2 — view 3" },
+      { src: "/images/cases/implant/fullarch_c2_4.webp", alt: "Full-arch implant case 2 — view 4" },
+      { src: "/images/cases/implant/fullarch_c2_5.webp", alt: "Full-arch implant case 2 — view 5" },
+    ],
+    nextSlug: "full-arch-case-3",
+    nextTitle: "Full-Arch Implant Restoration — Case 3",
+  },
+  "full-arch-case-3": {
+    type: "Full-Arch",
+    title: "Full-Arch Implant Restoration — Case 3",
+    heroImage: "/images/cases/implant/fullarch_c3_1.webp",
+    images: [
+      { src: "/images/cases/implant/fullarch_c3_1.webp", alt: "Full-arch implant case 3 — view 1" },
+      { src: "/images/cases/implant/fullarch_c3_2.webp", alt: "Full-arch implant case 3 — view 2" },
+      { src: "/images/cases/implant/fullarch_c3_3.webp", alt: "Full-arch implant case 3 — view 3" },
+    ],
+    nextSlug: "full-arch-case-4",
+    nextTitle: "Full-Arch Implant Restoration — Case 4",
+  },
+  "full-arch-case-4": {
+    type: "Full-Arch",
+    title: "Full-Arch Implant Restoration — Case 4",
+    heroImage: "/images/cases/implant/fullarch_c4_2.webp",
+    images: [
+      { src: "/images/cases/implant/fullarch_c4_2.webp", alt: "Full-arch implant case 4 — view 2" },
+      { src: "/images/cases/implant/fullarch_c4_1.webp", alt: "Full-arch implant case 4 — view 1" },
+      { src: "/images/cases/implant/fullarch_c4_3.webp", alt: "Full-arch implant case 4 — view 3" },
+      { src: "/images/cases/implant/fullarch_c4_4.webp", alt: "Full-arch implant case 4 — view 4" },
     ],
     nextSlug: "full-mouth-rehab",
     nextTitle: "Full Mouth Rehabilitation",
@@ -250,11 +290,11 @@ export const caseData: Record<string, CaseInfo> = {
   "full-mouth-rehab": {
     type: "Full-Arch",
     title: "Full Mouth Rehabilitation",
-    heroImage: "/images/cases/implant/fullmouth_1.webp",
+    heroImage: "/images/cases/implant/fullmouth_3.webp",
     images: [
+      { src: "/images/cases/implant/fullmouth_3.webp", alt: "Full mouth — upper" },
       { src: "/images/cases/implant/fullmouth_1.webp", alt: "Full mouth — initial" },
       { src: "/images/cases/implant/fullmouth_2.webp", alt: "Full mouth — design" },
-      { src: "/images/cases/implant/fullmouth_3.webp", alt: "Full mouth — upper" },
       { src: "/images/cases/implant/fullmouth_4.webp", alt: "Full mouth — final" },
     ],
     nextSlug: "crown-bridge",
@@ -346,4 +386,4 @@ export const caseData: Record<string, CaseInfo> = {
   },
 };
 
-export const caseSlugs = Object.keys(caseData);
+export const caseSlugs = Object.keys(caseData).filter((slug) => !caseData[slug].hidden);

@@ -4,13 +4,13 @@ import { caseData } from "../case-data";
 import { SITE } from "../../../config/site";
 
 export function generateStaticParams() {
-  return Object.keys(caseData).map((slug) => ({ slug }));
+  return Object.keys(caseData).filter((slug) => !caseData[slug].hidden).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const data = caseData[slug];
-  if (!data) return { title: "Case Not Found | MO Dental Design" };
+  if (!data || data.hidden) return { title: "Case Not Found | MO Dental Design" };
 
   const title = `${data.title} | MO Dental Design`;
   const description = `${data.type} — clinical problem, diagnostic reasoning, and digital solution behind this ${data.title.toLowerCase()} case, designed in exocad by Dr. Mohamed Osama.`;
@@ -42,7 +42,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const data = caseData[slug];
 
-  if (!data) {
+  if (!data || data.hidden) {
     return (
       <div style={{ paddingTop: 120 }} className="container">
         <h1 style={{ fontFamily: "var(--font-display)", fontSize: 32, color: "var(--mo-ivory)" }}>

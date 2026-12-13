@@ -17,10 +17,10 @@ const featured = [
     image: "/images/cases/immediate/immediate_1.webp",
   },
   {
-    slug: "full-arch-case",
+    slug: "full-arch-case-2",
     title: "Full-Arch Implant Restoration",
     type: "Full-Arch",
-    image: "/images/cases/implant/allon6_3.webp",
+    image: "/images/cases/implant/fullarch_c2_1.webp",
   },
   {
     slug: "bite-splint",

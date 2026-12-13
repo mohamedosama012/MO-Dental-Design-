@@ -6,6 +6,27 @@ import { FadeIn } from "../components/FadeIn";
 
 const allCases = [
   {
+    slug: "full-arch-case-2",
+    type: "Full-Arch",
+    title: "Full-Arch Implant Restoration — Case 2",
+    description: "Scan, design and finished prosthesis, shown side by side.",
+    image: "/images/cases/implant/fullarch_c2_1.webp",
+  },
+  {
+    slug: "full-arch-case-3",
+    type: "Full-Arch",
+    title: "Full-Arch Implant Restoration — Case 3",
+    description: "Scan, design and finished prosthesis, shown side by side.",
+    image: "/images/cases/implant/fullarch_c3_1.webp",
+  },
+  {
+    slug: "full-arch-case-4",
+    type: "Full-Arch",
+    title: "Full-Arch Implant Restoration — Case 4",
+    description: "Scan, design and finished prosthesis, shown side by side.",
+    image: "/images/cases/implant/fullarch_c4_2.webp",
+  },
+  {
     slug: "full-denture-occlusal-midline-correction",
     type: "Digital Denture",
     title: "Full Denture — Occlusal Plane & Midline Correction",
@@ -83,25 +104,18 @@ const allCases = [
     image: "/images/cases/smile/smile_2_4.webp",
   },
   {
-    slug: "full-arch-case",
-    type: "Full-Arch",
-    title: "Full-Arch Implant Restoration",
-    description: "A full arch on implants leaves no margin for a guessed screw channel. I plan the access and the load before anything is milled.",
-    image: "/images/cases/implant/allon6_1.webp",
-  },
-  {
     slug: "full-arch-lower",
     type: "Full-Arch",
     title: "Full-Arch Lower — Implant-Supported",
     description: "The lower arch is always the harder one. Less bone to work with, more movement, and an occlusion you can’t afford to approximate.",
-    image: "/images/cases/implant/allonx_lower_1.webp",
+    image: "/images/cases/implant/allonx_lower_3.webp",
   },
   {
     slug: "full-mouth-rehab",
     type: "Full-Arch",
     title: "Full Mouth Rehabilitation",
     description: "You can’t correct a bite by treating half of it. Both arches were planned together, as one problem.",
-    image: "/images/cases/implant/fullmouth_1.webp",
+    image: "/images/cases/implant/fullmouth_3.webp",
   },
   {
     slug: "crown-bridge",
